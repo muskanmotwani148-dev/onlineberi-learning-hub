@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/dashboard.html",
+      "destination": "/dashboard-status.html",
+      "permanent": false
+    }
+  ]
 }
