@@ -1,5 +1,5 @@
 const SESSION_SECONDS = 8 * 60 * 60;
-const PBKDF2_ROUNDS = 310000;
+const PBKDF2_ROUNDS = 100000;
 const encoder = new TextEncoder();
 
 function json(data, status = 200, headers = {}) {
