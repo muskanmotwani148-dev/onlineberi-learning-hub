@@ -1,5 +1,5 @@
 const SESSION_SECONDS = 8 * 60 * 60;
-const PBKDF2_ROUNDS = 100000;
+const PBKDF2_ROUNDS = 310000;
 const encoder = new TextEncoder();
 
 function json(data, status = 200, headers = {}) {
@@ -89,7 +89,10 @@ async function newSession(env) {
 
 async function handleApi(request, env) {
   const url = new URL(request.url);
-  const cors = corsHeaders(request, env);
+  const isTrack = url.pathname === "/api/track";
+  const cors = isTrack
+    ? { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" }
+    : corsHeaders(request, env);
   if (cors === null) return json({ error: "Origin is not allowed." }, 403);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors || {} });
   const response = async (data, status = 200, headers = {}) => json(data, status, { ...(cors || {}), ...headers });
@@ -153,11 +156,18 @@ async function handleApi(request, env) {
   return response({ error: "Not found." }, 404);
 }
 
+async function serveAsset(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  const headers = new Headers(res.headers);
+  headers.set("Cache-Control", "no-store");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return handleApi(request, env);
-    if (url.pathname === "/") return env.ASSETS.fetch(new Request(new URL("/dashboard.html", request.url), request));
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/") return serveAsset(new Request(new URL("/dashboard.html", request.url), request), env);
+    return serveAsset(request, env);
   },
 };
