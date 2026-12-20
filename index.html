@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="assets/onlineberi-deploy-config.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080609">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>OnlineBeri | E-commerce Learning Hub</title>
+<style>
+:root{--red:#f21d36;--red2:#bd1028;--black:#08080b;--panel:#111116;--muted:#a9a8b1;--line:rgba(255,255,255,.13);--green:#35e879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:#08080b;color:#fff;font-family:Manrope,Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:none}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,4,7,.20),rgba(4,4,7,.34)),radial-gradient(ellipse at 50% 38%,transparent 5%,rgba(0,0,0,.22) 100%)}
+@keyframes status-pulse{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}@keyframes bg-a{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}@keyframes bg-b{0%,30%{opacity:0}36%,63%{opacity:1}69%,100%{opacity:0}}@keyframes bg-c{0%,63%{opacity:0}69%,94%{opacity:1}100%{opacity:0}}@keyframes bg-pan{from{transform:scale(1.08) translate3d(-.7%,0,0)}to{transform:scale(1.15) translate3d(.7%,-.4%,0)}}@keyframes gold-fall{0%{transform:translate3d(0,-12vh,0) scale(.8);opacity:0}10%{opacity:.64}85%{opacity:.48}100%{transform:translate3d(14px,112vh,0) scale(1.12);opacity:0}}@keyframes card-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes banner-arrive{from{opacity:.55;transform:scale(1.07)}to{opacity:1;transform:scale(1.015)}}@keyframes enter{from{opacity:0;transform:translate3d(14px,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f21d3630}50%{box-shadow:0 0 0 9px #f21d3600}}@keyframes check{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+button,input{font:inherit}button{cursor:pointer}
+.header{height:82px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);background:rgba(5,5,8,.88);border-bottom:1px solid #f21d3638;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.brandmark{width:48px;height:48px;display:grid;place-items:center}.brandmark svg{width:46px;height:46px}.brandname{font-size:23px;font-weight:900;letter-spacing:.3px;line-height:1}.brandname span{color:var(--red)}.brandtag{display:block;color:#c6c3ca;font-size:11px;letter-spacing:1.4px;margin-top:5px}
+.header-right{display:flex;align-items:center;gap:19px;font-size:11px;letter-spacing:2px;color:#d0ccd3}.header-right b{color:#ff5268}.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid rgba(241,203,120,.38);border-radius:999px;background:rgba(15,13,18,.50);color:#ead9b0;font:700 10px Manrope,Arial,sans-serif;letter-spacing:.7px;cursor:pointer;backdrop-filter:blur(12px)}.motion-toggle i{width:7px;height:7px;border-radius:50%;background:#edc66f;box-shadow:0 0 11px #edc66f;animation:status-pulse 2s ease-in-out infinite}.motion-paused .motion-toggle i{animation:none;opacity:.45}.motion-paused .motion-toggle{color:#aaa5ad;border-color:#ffffff30}.motion-paused .motion-toggle i{background:#8c8790;box-shadow:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:22px auto 48px}
+.progress{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.6vw,20px);margin:0 auto 18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;color:#aaa6b0;font-size:11px;font-weight:700;white-space:nowrap}.step i{font-style:normal;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#17171d;border:1px solid #55515b;color:#c9c6ce}.step.active,.step.done{color:white}.step.active i,.step.done i{background:linear-gradient(140deg,#ff5269,#c40d29);border-color:#ff9ba8;box-shadow:0 0 19px #f21d3655}
+.screen{display:none;animation:enter .58s cubic-bezier(.2,.72,.25,1) both}.screen.active{display:block}
+.panel{position:relative;overflow:hidden;border:1px solid rgba(255,228,183,.23);border-radius:25px;background:linear-gradient(130deg,rgba(18,15,21,.52),rgba(8,8,12,.42));box-shadow:0 24px 70px #0008,0 0 32px #f21d3610,inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px)}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#f21d3610,transparent 35%,transparent 70%,#f21d3609)}
+.pad{position:relative;padding:clamp(25px,4vw,52px)}
+.hero{min-height:510px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:22px;background:linear-gradient(105deg,rgba(9,8,13,.13),rgba(9,8,13,.08) 60%,rgba(9,8,13,.06));backdrop-filter:blur(3px)}
+.hero-copy{min-width:0;max-width:unset;padding:clamp(24px,3.4vw,44px);align-self:center;border:1px solid #ffffff25;border-radius:22px;background:linear-gradient(140deg,rgba(12,10,16,.57),rgba(9,8,13,.43));box-shadow:0 20px 56px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(20px)}.hero-copy h1{max-width:560px}.hero-copy p{max-width:500px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#ff8797;font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:var(--red);box-shadow:0 0 10px var(--red)}
+h1{font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(48px,5.4vw,72px);line-height:.96;letter-spacing:-1.1px;margin:18px 0 17px;font-weight:700}h1 em{font-style:italic;color:#f5cb78;text-shadow:0 0 24px #d9a94a35}.hero-copy p{max-width:520px;color:#d2cfd5;line-height:1.8;font-size:16px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{min-height:48px}.btn{border:1px solid transparent;border-radius:999px;padding:14px 24px;color:white;font-weight:850;background:linear-gradient(110deg,#bd1028,#ff2947 55%,#c60c29);box-shadow:0 9px 24px #ed153b45,inset 0 1px #ffffff50;transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #ed153b66}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.btn.secondary{background:#ffffff09;border-color:#ffffff2b;box-shadow:none}.hero-showcase{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:17px;padding:clamp(20px,2.6vw,34px);border:1px solid rgba(255,255,255,.20);border-radius:22px;background:linear-gradient(145deg,rgba(13,11,17,.46),rgba(9,8,13,.34));box-shadow:0 20px 56px #0007,inset 0 1px #ffffff12;backdrop-filter:blur(18px)}.showcase-heading{margin:0}.showcase-heading span{display:block;color:#ff8797;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.showcase-heading h2{font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;font-weight:600;margin:9px 0 0;font-size:clamp(20px,2.25vw,29px);line-height:1.15;letter-spacing:-.4px}.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.showcase-item{min-width:0;min-height:112px;display:flex;align-items:center;gap:13px;padding:14px;border-radius:16px;border:1px solid #ffffff20;background:rgba(255,255,255,.055);transition:transform .22s,border-color .22s,background .22s}.showcase-item:hover{transform:translateY(-3px);border-color:#ff536a88;background:rgba(255,255,255,.085)}.showcase-item{animation:card-enter .65s cubic-bezier(.2,.7,.25,1) both}.showcase-item:nth-child(2){animation-delay:.08s}.showcase-item:nth-child(3){animation-delay:.16s}.showcase-item:nth-child(4){animation-delay:.24s}.showcase-logo{width:62px;height:62px;flex:none;border-radius:12px;display:grid;place-items:center;padding:7px;background:#fff}.showcase-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}.showcase-logo.me-logo{background:#510741}.showcase-logo.youtube-logo{background:#fff}.showcase-copy{min-width:0;overflow-wrap:anywhere}.showcase-copy strong{display:block;font-size:13px}.showcase-copy small{display:block;margin-top:5px;color:#bcb7c1;font-size:10px;line-height:1.4}.showcase-foot{font-size:11px;color:#c6c0ca;display:flex;align-items:center;gap:8px}.showcase-foot i{width:7px;height:7px;border-radius:50%;background:#ff3552;box-shadow:0 0 12px #ff3552}
+.hero-art{height:388px;min-width:0;position:relative;border:1px solid #ffffff1e;border-radius:22px;overflow:hidden;background:#09090c;box-shadow:0 25px 65px #0009,0 0 35px #e3153519}.hero-banner{width:100%;height:100%;display:block;object-fit:cover;object-position:72% center;transform:scale(1.015);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.hero.active .hero-banner{animation:banner-arrive 1.1s cubic-bezier(.2,.7,.2,1) both}.hero-art:hover .hero-banner{transform:scale(1.055)}.hero-art:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,5,8,.72));pointer-events:none}.hero-caption{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;text-shadow:0 2px 8px #000}.hero-caption span{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #ffffff32;border-radius:999px;background:#0c0b10b8;backdrop-filter:blur(12px)}.hero-caption i{display:block;width:7px;height:7px;border-radius:50%;background:#ff3450;box-shadow:0 0 12px #ff3450}.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;background:#ff5268;border-radius:50%;box-shadow:0 0 18px #ff2846}.orbit:before{top:26px;left:50px}.orbit:after{bottom:45px;right:28px;background:#fff}
+.hero-art .brand-icon{display:none}
+.trustbar{display:flex;justify-content:flex-start;gap:19px;flex-wrap:wrap;margin-top:22px;color:#bcb8c1;font-size:11px}.trustbar span{display:flex;align-items:center;gap:8px}.trustbar b{color:#fff}
+.center{text-align:center}.heading{font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(34px,4.4vw,52px);font-weight:600;letter-spacing:-.6px;margin:13px 0}.sub{max-width:650px;margin:0 auto 27px;color:#aaa8b1;line-height:1.7;font-size:14px}
+.form{max-width:620px;margin:auto}.screen#details .panel{background:linear-gradient(100deg,rgba(12,10,16,.46),rgba(10,9,14,.36))}.screen#details .pad{backdrop-filter:blur(9px);padding-top:clamp(38px,6vw,72px);padding-bottom:clamp(38px,6vw,72px)}.field{margin:18px 0;text-align:left}.field label{display:block;margin:0 0 8px;color:#ddd9e0;font-size:11px;font-weight:850;letter-spacing:1.5px}.field input{width:100%;height:58px;border:1px solid #48434d;border-radius:14px;background:#0b0b10;color:#fff;padding:0 17px;outline:none;transition:.2s}.field input:focus{border-color:#ff5268;box-shadow:0 0 0 4px #f21d361c}.field input::placeholder{color:#77747e}
+.row-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.platform-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:30px 0 10px}
+.platform{position:relative;min-height:168px;padding:18px 13px;border-radius:18px;border:1px solid #45414b;background:linear-gradient(150deg,#222027,#101015 75%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.25s;overflow:hidden}
+.platform:hover{transform:translateY(-6px);border-color:#ff596f;box-shadow:0 14px 28px #0009,0 0 22px #f21d3626}.platform.selected{border-color:#ff3856;box-shadow:0 0 0 3px #f21d3622,0 0 28px #f21d3640;background:linear-gradient(145deg,#35151f,#111015)}
+.platform .brand-icon{width:54px;height:54px;display:block}.platform .platform-logo{width:min(100%,166px);height:70px;object-fit:contain;display:block;padding:8px;border-radius:13px;background:#fff;box-shadow:0 5px 16px #0003}.platform .meesho-logo{width:72px;height:72px;padding:4px;background:#510741}.platform .wordlogo{height:58px;display:grid;place-items:center;font-size:25px;font-weight:900;color:#ff9fc5}.platform strong{font-size:14px}.platform small{font-size:11px;color:#a9a5af}.selected-mark{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--red);display:none;place-items:center;font-size:13px}.platform.selected .selected-mark{display:grid}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:28px auto 8px;max-width:900px}.topic{display:flex;align-items:center;gap:13px;text-align:left;padding:18px;border:1px solid #46414b;border-radius:16px;background:linear-gradient(120deg,#211e25,#111116);color:#fff;transition:.2s}.topic:hover{border-color:#ff5268;transform:translateY(-2px)}.topic.selected{border-color:#ff3856;background:linear-gradient(120deg,#35151f,#141116);box-shadow:0 0 0 3px #f21d361c}.topic input{accent-color:#f21d36;width:18px;height:18px;flex:none}.topic b{display:block;font-size:14px;margin-bottom:4px}.topic small{color:#aaa6b0;font-size:11px;line-height:1.5}
+.social-list{max-width:800px;margin:28px auto 0;display:grid;gap:12px}.social-row{display:grid;grid-template-columns:54px 1fr auto auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid #48434c;border-radius:17px;background:linear-gradient(110deg,#211e25,#101015);transition:.2s}.social-row:hover{border-color:#ff5268;transform:translateX(3px)}.social-row .brand-icon{width:42px;height:42px;display:block}.social-row h3{font-size:14px;margin:0 0 4px}.social-row p{font-size:11px;color:#aaa6b0;margin:0}.social-row a{color:#fff;text-decoration:none;border:1px solid #f0445d;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800}.social-row a:hover{background:#c80e2b}.social-row label{font-size:11px;color:#d1cdd4;display:flex;align-items:center;gap:6px;white-space:nowrap}.social-row input{accent-color:#f21d36;width:17px;height:17px}
+.note{max-width:800px;margin:16px auto 0;padding:12px 14px;background:#21141a;border:1px solid #71303d;border-radius:12px;color:#d8c4ca;font-size:11px;line-height:1.6}
+.success{text-align:center;padding:55px 15px}.bigcheck{width:132px;height:132px;border:4px solid var(--green);border-radius:50%;display:grid;place-items:center;margin:0 auto 25px;color:var(--green);font-size:70px;box-shadow:0 0 36px #35e87955,inset 0 0 24px #35e8791c;animation:check .5s ease both,pulse 2.5s 1s infinite}.success h2{font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(34px,5vw,52px);font-weight:650;margin:0 0 8px}.success p{color:#c5c0c9}
+.download-card{max-width:780px;margin:30px auto 0;padding:24px;border:1px solid #4b454f;border-radius:18px;background:linear-gradient(120deg,#211e25,#101015);display:flex;align-items:center;gap:18px}.fileicon{width:64px;height:76px;border-radius:10px;background:linear-gradient(145deg,#fff,#d9d9df);color:#d20f2d;display:grid;place-items:center;font-size:20px;font-weight:950;flex:none}.download-card h3{margin:0 0 5px;font-size:16px}.download-card p{margin:0;color:#aaa6b0;font-size:12px}.download-card .btn{margin-left:auto}.fine{text-align:center;color:#92909a;font-size:11px;margin-top:18px}
+.footer{padding:24px 14px;text-align:center;background:#07070ad9;border-top:1px solid #ffffff16;color:#97939d;font-size:11px}.footer b{color:#ff5268}
+@media(max-width:1040px){.hero{grid-template-columns:minmax(0,1fr);min-height:unset}.hero-copy{max-width:780px}.hero-showcase{max-width:780px;width:100%;justify-self:center}.wrap{width:min(920px,calc(100% - 40px))}}@media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr);min-height:unset}.hero-copy{max-width:700px}.hero-showcase{padding:20px}.hero-art{display:none}.platform-grid{grid-template-columns:repeat(3,1fr)}.platform:nth-child(4),.platform:nth-child(5){min-height:155px}.progress{gap:11px}.topic-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.header{height:70px;padding:0 14px}.brandmark{width:39px;height:39px}.brandmark svg{width:39px}.brandname{font-size:18px}.brandtag{font-size:9px}.header-right{gap:0}.navwords{display:none}.motion-toggle{min-height:32px;padding:0 10px}.wrap{width:calc(100% - 20px);margin:17px auto 30px}.progress{justify-content:flex-start;flex-wrap:nowrap;overflow:auto;padding:0 0 9px}.step{flex:none}.step i{width:28px;height:28px}.pad{padding:24px 16px}.hero{min-height:unset;gap:14px}.hero-copy{padding:24px 18px}.hero h1{font-size:44px;letter-spacing:-2px}.showcase-grid{gap:8px}.showcase-item{min-height:98px;padding:10px;gap:9px}.showcase-logo{width:46px;height:46px;padding:5px}.showcase-copy strong{font-size:12px}.showcase-copy small{font-size:9px}.hero-copy p{font-size:14px}.hero{min-height:390px}.orbit{width:215px;height:215px}.hero-cart{width:130px;height:130px}.hero-cart svg{width:82px}.brand-float{padding:7px 9px}.brand-float img{width:21px;height:21px}.brand-float b{font-size:10px}.platform-grid{grid-template-columns:repeat(2,1fr);gap:9px}.platform{min-height:150px;padding:15px 8px}.platform:last-child{grid-column:span 2}.platform .brand-icon,.platform .wordlogo{width:48px;height:48px}.platform .platform-logo{width:min(100%,142px);height:58px}.platform .meesho-logo{width:58px;height:58px;padding:4px;background:#510741}.social-row{grid-template-columns:43px 1fr auto;gap:9px;padding:11px}.social-row .brand-icon{width:38px;height:38px}.social-row label{grid-column:2/4}.social-row a{font-size:10px;padding:7px 9px}.download-card{flex-wrap:wrap;padding:16px}.download-card .btn{width:100%;margin:0}.row-actions .btn{padding:12px 15px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){body:not(.motion-enabled) .background-slide,body:not(.motion-enabled) .gold-particle,body:not(.motion-enabled) .showcase-item{animation:none!important}body:not(.motion-enabled) .background-slide.one{opacity:1}body:not(.motion-enabled) .background-slide.two,body:not(.motion-enabled) .background-slide.three{opacity:0}body:not(.motion-enabled) .gold-particle{top:var(--still-top,50%);opacity:.82}}
+.brand-icon{flex:none}.hero-art{min-width:0}.hero-copy,.hero-showcase,.hero-art{z-index:1}.platform{min-width:0}.background-slides{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#09080b}.background-slide{position:absolute;inset:-2%;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(2px) brightness(.82) saturate(1.05);will-change:opacity,transform;animation:bg-pan 36s ease-in-out infinite alternate}.background-slide.one{background-image:url('assets/background-analytics.webp');animation-name:bg-a,bg-pan;animation-duration:30s,36s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}.background-slide.two{background-image:url('assets/background-delivery.webp');animation-name:bg-b,bg-pan;animation-duration:30s,40s;animation-delay:0s,-8s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}.background-slide.three{background-image:url('assets/background-commerce.webp');animation-name:bg-c,bg-pan;animation-duration:30s,38s;animation-delay:0s,-17s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}.gold-particles{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}.gold-particle{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff6d8 0,#f4d47f 24%,#ddb04f 52%,#b47b1e 76%);border:1px solid rgba(255,232,165,.60);box-shadow:0 0 12px 3px rgba(235,190,87,.55),0 0 25px rgba(235,190,87,.24);opacity:.90;animation:gold-fall 9s linear infinite}.gold-particle:nth-child(1){left:6%;width:7px;height:7px;animation-delay:-1.37s;animation-duration:9s}.gold-particle:nth-child(2){left:13%;width:8px;height:8px;animation-delay:-2.74s;animation-duration:10s}.gold-particle:nth-child(3){left:20%;width:9px;height:9px;animation-delay:-4.11s;animation-duration:11s}.gold-particle:nth-child(4){left:28%;width:6px;height:6px;animation-delay:-5.48s;animation-duration:12s}.gold-particle:nth-child(5){left:36%;width:7px;height:7px;animation-delay:-6.85s;animation-duration:13s}.gold-particle:nth-child(6){left:43%;width:8px;height:8px;animation-delay:-8.22s;animation-duration:14s}.gold-particle:nth-child(7){left:51%;width:9px;height:9px;animation-delay:-1.59s;animation-duration:8s}.gold-particle:nth-child(8){left:59%;width:6px;height:6px;animation-delay:-1.96s;animation-duration:9s}.gold-particle:nth-child(9){left:67%;width:7px;height:7px;animation-delay:-2.33s;animation-duration:10s}.gold-particle:nth-child(10){left:74%;width:8px;height:8px;animation-delay:-2.70s;animation-duration:11s}.gold-particle:nth-child(11){left:82%;width:9px;height:9px;animation-delay:-3.07s;animation-duration:12s}.gold-particle:nth-child(12){left:90%;width:6px;height:6px;animation-delay:-3.44s;animation-duration:13s}.gold-particle:nth-child(13){left:96%;width:7px;height:7px;animation-delay:-3.81s;animation-duration:14s}.gold-particle:nth-child(14){left:9%;width:8px;height:8px;animation-delay:-3.18s;animation-duration:8s}.gold-particle:nth-child(15){left:31%;width:9px;height:9px;animation-delay:-2.55s;animation-duration:9s}.gold-particle:nth-child(16){left:48%;width:6px;height:6px;animation-delay:-1.92s;animation-duration:10s}.gold-particle:nth-child(17){left:71%;width:7px;height:7px;animation-delay:-1.29s;animation-duration:11s}.gold-particle:nth-child(18){left:86%;width:8px;height:8px;animation-delay:-0.66s;animation-duration:12s}.wrap,.footer{position:relative;z-index:3}.motion-paused .background-slide,.motion-paused .gold-particle,.motion-paused .showcase-item,.motion-paused .screen{animation-play-state:paused!important}.motion-paused .gold-particle{opacity:.8}
+/* One viewport per step: keep the workflow visible without page scrolling. */
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;min-height:0}
+.header{height:66px;min-height:66px;position:relative;top:auto}
+.wrap{width:min(1160px,calc(100% - 36px));height:calc(100dvh - 96px);min-height:0;margin:4px auto 2px;display:flex;flex-direction:column;overflow:hidden}
+.progress{flex:none;height:38px;min-height:38px;margin:0 auto 8px;gap:clamp(8px,1.35vw,18px)}
+.screen{height:calc(100% - 46px);min-height:0;flex:none;overflow:hidden}
+.screen.active{display:block}
+.panel{height:100%;min-height:0}
+.pad{height:100%;min-height:0;padding:clamp(14px,2vw,26px)}
+.hero{height:100%;min-height:0}
+.hero-copy{padding:clamp(16px,2vw,28px)}
+.hero-showcase{padding:clamp(14px,1.8vw,24px);gap:12px}
+.showcase-item{min-height:82px;padding:10px}
+.showcase-logo{width:48px;height:48px}
+.platform-grid{margin:18px 0 6px;gap:10px}
+.platform{min-height:132px;padding:12px}
+.topic-grid{margin:16px auto 4px;gap:9px}
+.topic{padding:12px;min-height:64px}
+.topic b{font-size:13px}.topic small{font-size:10px}
+.social-list{margin:16px auto 0;gap:9px}
+.social-row{padding:10px 13px;min-height:65px}
+.note{margin:10px auto 0;padding:9px 12px}
+.row-actions{margin-top:14px}
+.download-card{margin-top:18px;padding:18px}
+.success{padding:20px 12px}
+.bigcheck{width:100px;height:100px;font-size:54px;margin-bottom:14px}
+.footer{height:24px;padding:5px 12px;font-size:9px}
+@media(max-width:850px){
+ .wrap{width:calc(100% - 24px)}
+ .hero{gap:10px}
+ .hero-copy{padding:14px}
+ .hero-copy h1{font-size:clamp(36px,6vw,52px);margin:9px 0}
+ .hero-copy p{font-size:13px;line-height:1.5}
+ .actions{margin-top:12px}
+ .trustbar{margin-top:10px;gap:10px}
+ .hero-showcase{padding:12px;gap:8px}
+ .showcase-heading h2{font-size:21px}
+ .showcase-grid{gap:7px}
+ .showcase-item{min-height:58px;padding:7px;gap:8px}
+ .showcase-logo{width:38px;height:38px}
+ .showcase-copy small{font-size:9px}
+ .showcase-foot{display:none}
+ .platform-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 4px}
+ .platform{min-height:104px;gap:6px}
+ .platform .platform-logo{height:48px}
+ .platform .meesho-logo{height:48px;width:52px}
+ .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px auto 2px}
+ .topic{padding:8px;gap:7px;min-height:62px}
+ .topic b{font-size:11px;margin-bottom:2px}.topic small{font-size:9px;line-height:1.25}
+ .social-row{grid-template-columns:38px minmax(0,1fr) auto auto;gap:8px;padding:8px 10px;min-height:56px}
+ .social-row .brand-icon{width:34px;height:34px}
+ .social-row h3{font-size:12px}.social-row p{font-size:9px}
+ .social-row a{font-size:9px;padding:6px 8px}
+ .social-row label{font-size:9px}
+ .note{font-size:9px;line-height:1.35}
+}
+@media(max-width:560px){
+ .header{height:58px;min-height:58px;padding:0 12px}
+ .brandmark{width:36px;height:36px}.brandmark svg{width:36px;height:36px}
+ .brandname{font-size:17px}.brandtag{font-size:8px;margin-top:3px}
+ .header-right{gap:0}.navwords{display:none}.motion-toggle{min-height:30px;padding:0 8px;font-size:9px}
+ .wrap{width:calc(100% - 16px);height:calc(100dvh - 62px);margin:2px auto 0}
+ .progress{height:32px;min-height:32px;width:100%;justify-content:space-around;gap:3px;margin-bottom:5px;overflow:hidden}
+ .step{font-size:0;gap:0;flex:none}.step i{width:25px;height:25px;font-size:10px}
+ .screen{height:calc(100% - 37px)}
+ .pad{padding:12px 10px}
+ .hero{gap:7px}
+ .hero-copy{padding:12px 11px}.hero-copy .eyebrow{font-size:8px;letter-spacing:1.2px}
+ .hero-copy h1{font-size:clamp(32px,10vw,42px);line-height:.92;letter-spacing:-1px;margin:7px 0}
+ .hero-copy p{font-size:11px;line-height:1.4}
+ .hero-copy .btn{min-height:38px;padding:9px 13px;font-size:11px}
+ .trustbar{font-size:9px;gap:7px;margin-top:8px}
+ .hero-showcase{padding:9px;gap:6px}
+ .showcase-heading span{font-size:8px;letter-spacing:1.2px}
+ .showcase-heading h2{font-size:17px;margin-top:4px}
+ .showcase-grid{gap:5px}
+ .showcase-item{min-height:50px;padding:5px;gap:5px;border-radius:10px}
+ .showcase-logo{width:30px;height:30px;padding:4px;border-radius:7px}
+ .showcase-copy strong{font-size:10px}.showcase-copy small{font-size:8px;margin-top:2px}
+ .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+ .platform{min-height:86px;padding:7px;gap:4px;border-radius:12px}
+ .platform:last-child{grid-column:auto}
+ .platform .platform-logo{height:37px;width:min(100%,112px);padding:4px}
+ .platform .meesho-logo{height:38px;width:42px}.platform .brand-icon{width:38px;height:38px}
+ .platform strong{font-size:11px}.platform small{font-size:9px}
+ .heading{font-size:clamp(25px,7vw,35px);margin:5px 0}
+ .sub{font-size:10px;line-height:1.35;margin:0 auto 8px}
+ .eyebrow{font-size:8px;letter-spacing:1.3px}
+ .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:7px auto 0}
+ .topic{min-height:58px;padding:6px;gap:5px;border-radius:10px}
+ .topic input{width:14px;height:14px}.topic b{font-size:10px}.topic small{font-size:8px}
+ .row-actions{margin-top:8px;gap:7px}.row-actions .btn{min-height:36px;padding:8px 11px;font-size:10px}
+ .form{max-width:440px}.field{margin:9px 0}.field label{font-size:9px;margin-bottom:4px}.field input{height:42px;border-radius:10px;font-size:12px}
+ .social-list{margin:7px auto 0;gap:6px}
+ .social-row{grid-template-columns:29px minmax(0,1fr) auto;gap:5px;padding:6px 7px;min-height:49px;border-radius:11px}
+ .social-row .brand-icon{width:27px;height:27px}.social-row h3{font-size:10px;margin-bottom:1px}.social-row p{font-size:8px}
+ .social-row a{font-size:8px;padding:5px 6px}.social-row label{grid-column:2/4;font-size:8px;justify-self:end;margin-top:-2px}
+ .social-row input{width:13px;height:13px}.note{margin-top:6px;padding:6px 8px;font-size:8px}
+ .download-card{margin-top:10px;padding:12px;gap:10px}.download-card .btn{min-height:40px;padding:9px 12px}
+ .fileicon{width:46px;height:54px;font-size:15px}.download-card h3{font-size:12px}.download-card p{font-size:9px}
+ .fine{font-size:8px;margin-top:8px}.footer{display:none}
+ .success{padding:10px}.bigcheck{width:76px;height:76px;font-size:42px;margin-bottom:10px}.success h2{font-size:32px}.success p{font-size:11px}
+}
+@media(max-height:700px){
+ .header{height:54px;min-height:54px}
+ .wrap{height:calc(100dvh - 80px);margin-top:2px}
+ .progress{height:30px;min-height:30px;margin-bottom:4px}
+ .screen{height:calc(100% - 34px)}
+ .pad{padding:10px 12px}
+ .platform{min-height:76px}.platform-grid{margin:6px 0 0}
+ .topic-grid{margin:5px auto 0;gap:5px}.topic{min-height:52px;padding:5px}.topic small{font-size:8px}
+ .social-list{margin-top:5px;gap:4px}.social-row{min-height:44px;padding:5px 8px}.note{margin-top:4px;padding:5px 8px}
+ .row-actions{margin-top:6px}.heading{margin:3px 0}.sub{margin-bottom:5px}
+ .hero-copy{padding:10px}.hero-showcase{padding:8px}.showcase-item{min-height:45px}
+}
+
+@media(max-height:600px){
+ .hero{gap:5px}.hero-copy{padding:8px}.hero-copy h1{font-size:34px;margin:5px 0}.hero-copy p{font-size:10px;line-height:1.3}
+ .hero-showcase{padding:6px;gap:4px}.showcase-heading h2{font-size:15px;margin-top:2px}
+ .showcase-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.showcase-item{min-height:54px;flex-direction:column;justify-content:center;padding:4px;gap:2px}
+ .showcase-logo{width:27px;height:27px}.showcase-copy{text-align:center}.showcase-copy strong{font-size:8px}.showcase-copy small{display:none}
+}
+
+
+/* Balance short steps inside the one-screen panel; keep existing card spacing. */
+html,body{width:100%;max-width:100%;overflow:hidden!important}
+.header{width:100%;max-width:100%;overflow:hidden}
+.header-right{min-width:0}
+.wrap{width:min(1160px,calc(100% - 36px));max-width:100%;margin-left:auto;margin-right:auto}
+.progress{width:100%;max-width:100%;overflow:hidden}
+.screen:not(#welcome) .pad{display:flex;flex-direction:column;justify-content:center}
+.screen#done.active{display:flex;align-items:center;justify-content:center}
+.screen#done .panel{height:auto;min-height:0;width:100%;max-height:100%}
+.screen#done .pad{height:auto;min-height:0}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 16px)}
+ .screen#done .pad{padding:16px 10px}
+}
+
+/* Scale interactive controls to the available device width while retaining the single-screen flow. */
+.social-list{width:min(100%,980px);max-width:none;gap:13px;margin:20px auto 0}
+.social-row{grid-template-columns:56px minmax(0,1fr) auto auto;min-height:78px;padding:14px 18px;gap:14px;border-radius:19px}
+.social-row .brand-icon{width:48px;height:48px}
+.social-row h3{font-size:15px;margin-bottom:5px}
+.social-row p{font-size:12px;line-height:1.4}
+.social-row a{font-size:12px;padding:10px 15px}
+.social-row label{font-size:12px;gap:8px}
+.social-row input{width:19px;height:19px}
+.topic-grid{width:min(100%,1020px);max-width:none;gap:12px;margin:19px auto 5px}
+.topic{min-height:76px;padding:14px 16px;gap:12px;border-radius:16px}
+.topic input{width:19px;height:19px}
+.topic b{font-size:14px;margin-bottom:4px}
+.topic small{font-size:11px;line-height:1.35}
+.form{width:min(100%,720px);max-width:none}
+.field{margin:20px 0}
+.field label{font-size:12px;margin-bottom:8px}
+.field input{height:60px;font-size:16px;padding:0 18px}
+.row-actions{margin-top:20px}
+.btn{min-height:50px;font-size:14px;padding:14px 22px}
+.note{max-width:980px;font-size:11px;padding:12px 16px}
+@media(min-width:1440px){
+ .wrap{width:min(1440px,calc(100% - 96px))}
+ .social-row{min-height:86px;padding:16px 22px}
+ .social-row h3{font-size:17px}.social-row p{font-size:13px}
+ .social-row a{font-size:13px;padding:12px 18px}
+ .topic{min-height:84px;padding:16px 19px}
+ .topic b{font-size:15px}.topic small{font-size:12px}
+ .form{max-width:760px}
+}
+@media(max-width:850px){
+ .social-list{gap:9px;margin-top:12px}
+ .social-row{grid-template-columns:42px minmax(0,1fr) auto auto;min-height:66px;padding:10px 12px;gap:9px;border-radius:15px}
+ .social-row .brand-icon{width:38px;height:38px}
+ .social-row h3{font-size:13px;margin-bottom:3px}.social-row p{font-size:10px}
+ .social-row a{font-size:10px;padding:8px 10px}
+ .social-row label{font-size:10px;gap:5px}.social-row input{width:16px;height:16px}
+ .topic-grid{gap:8px;margin:11px auto 3px}
+ .topic{min-height:65px;padding:9px 10px;gap:8px}
+ .topic input{width:16px;height:16px}.topic b{font-size:12px}.topic small{font-size:9.5px}
+ .form{width:min(100%,620px)}.field{margin:13px 0}.field input{height:52px;font-size:14px}
+ .row-actions{margin-top:12px}.note{font-size:10px}
+}
+@media(max-width:560px){
+ .social-list{gap:7px;margin-top:8px}
+ .social-row{grid-template-columns:38px minmax(0,1fr) auto;min-height:72px;padding:8px 9px;gap:7px}
+ .social-row .brand-icon{width:34px;height:34px}
+ .social-row h3{font-size:12px;margin-bottom:2px}.social-row p{font-size:9px;line-height:1.25}
+ .social-row a{font-size:9px;padding:7px 8px;white-space:nowrap}
+ .social-row label{grid-column:2/4;font-size:9px;justify-self:end;margin-top:-2px}
+ .social-row input{width:15px;height:15px}
+ .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px auto 2px}
+ .topic{min-height:62px;padding:6px;gap:5px;border-radius:11px}
+ .topic input{width:14px;height:14px}.topic b{font-size:10px;margin-bottom:2px}.topic small{font-size:8px;line-height:1.25}
+ .form{width:100%}.field{margin:10px 0}.field input{height:48px;font-size:14px}
+ .field label{font-size:10px;margin-bottom:5px}
+ .row-actions{margin-top:8px}.btn{min-height:42px;font-size:11px;padding:10px 14px}
+ .note{padding:8px 10px;font-size:8px;line-height:1.35}
+}
+@media(max-height:700px){
+ .social-list{margin-top:8px;gap:6px}
+ .social-row{min-height:58px;padding:7px 10px}
+ .social-row .brand-icon{width:34px;height:34px}
+ .topic-grid{margin-top:7px;gap:6px}
+ .topic{min-height:54px;padding:7px 9px}
+ .field{margin:8px 0}.field input{height:44px}
+ .row-actions{margin-top:7px}
+}
+
+.dashboard-link{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid #f2ca7730;border-radius:999px;background:#ffffff08;color:#f2ca77;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.2px}.dashboard-link:hover{background:#f2ca7715}@media(max-width:560px){.dashboard-link{min-height:30px;padding:0 8px;font-size:9px}.header-right{gap:6px}}
+</style>
+</head>
+<body>
+<div class="background-slides" aria-hidden="true"><div class="background-slide one"></div><div class="background-slide two"></div><div class="background-slide three"></div></div>
+<div class="gold-particles" aria-hidden="true"><i class="gold-particle" style="--still-top:8%"></i><i class="gold-particle" style="--still-top:21%"></i><i class="gold-particle" style="--still-top:34%"></i><i class="gold-particle" style="--still-top:47%"></i><i class="gold-particle" style="--still-top:60%"></i><i class="gold-particle" style="--still-top:73%"></i><i class="gold-particle" style="--still-top:86%"></i><i class="gold-particle" style="--still-top:17%"></i><i class="gold-particle" style="--still-top:30%"></i><i class="gold-particle" style="--still-top:43%"></i><i class="gold-particle" style="--still-top:56%"></i><i class="gold-particle" style="--still-top:69%"></i><i class="gold-particle" style="--still-top:82%"></i><i class="gold-particle" style="--still-top:13%"></i><i class="gold-particle" style="--still-top:26%"></i><i class="gold-particle" style="--still-top:39%"></i><i class="gold-particle" style="--still-top:52%"></i><i class="gold-particle" style="--still-top:65%"></i></div>
+<header class="header">
+<a class="brand" href="#" onclick="go(0);return false" aria-label="OnlineBeri home">
+<span class="brandmark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 9h8l6 31h29l7-22H20" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 47h27" stroke="white" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="55" r="4" fill="white"/><circle cx="49" cy="55" r="4" fill="white"/><path d="M28 26 55 5l-4 14 10-1" stroke="#f21d36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span><span class="brandname">ONLINE <span>BERRY</span></span><span class="brandtag">ECOMMERCE EXPERT</span></span>
+</a>
+<div class="header-right"><span class="navwords"><b>LEARN</b>　|　 ACCESS　|　 GROW</span><a class="dashboard-link" href="dashboard.html">Admin dashboard ↗</a><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="Pause background motion"><i></i><span>Motion on</span></button></div>
+</header>
+<main class="wrap">
+<nav class="progress" aria-label="Your progress">
+<div class="step active"><i>01</i> Welcome</div><div class="step"><i>02</i> Your Details</div><div class="step"><i>03</i> Platform</div><div class="step"><i>04</i> Select Guide</div><div class="step"><i>05</i> Connect</div><div class="step"><i>06</i> Complete</div><div class="step"><i>07</i> Access</div>
+</nav>
+<section class="screen active" id="welcome">
+<div class="panel"><div class="pad hero">
+<div class="hero-copy"><div class="eyebrow">ONLINEBERRY LEARNING PORTAL</div><h1>Learn smarter.<br><em>Sell better.</em></h1><p>Your central hub for marketplace guides, product-listing resources and practical e-commerce video lessons. Choose what you need and continue learning with OnlineBeri.</p><div class="actions"><button class="btn" onclick="go(1)">Explore Learning Hub <span>→</span></button></div><div class="trustbar"><span>✓ <b>Curated resources</b></span><span>✓ <b>Easy access</b></span><span>✓ <b>Learn at your pace</b></span></div></div><aside class="hero-showcase" aria-label="Learning platforms"><div class="showcase-heading"><span>Choose your marketplace</span><h2>Grow across the platforms you sell on.</h2></div><div class="showcase-grid"><div class="showcase-item"><span class="showcase-logo"><img src="assets/brand-amazon.png" alt=""></span><span class="showcase-copy"><strong>Amazon</strong><small>Seller guides & listings</small></span></div><div class="showcase-item"><span class="showcase-logo"><img src="assets/brand-flipkart.png" alt=""></span><span class="showcase-copy"><strong>Flipkart</strong><small>Catalog & seller learning</small></span></div><div class="showcase-item"><span class="showcase-logo me-logo"><img src="assets/brand-meesho.png" alt=""></span><span class="showcase-copy"><strong>Meesho</strong><small>Supplier panel resources</small></span></div><div class="showcase-item"><span class="showcase-logo youtube-logo"><svg class="brand-icon youtube" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="14" width="54" height="36" rx="11" fill="#ff0033"/><path d="m27 23 16 9-16 9z" fill="#fff"/></svg></span><span class="showcase-copy"><strong>YouTube</strong><small>Courses & playlists</small></span></div></div><div class="showcase-foot"><i></i>One clear path to your next step</div></aside>
+</div></div></section>
+<section class="screen" id="details"><div class="panel"><div class="pad"><div class="form center"><div class="eyebrow">STEP 02 / YOUR PROFILE</div><h2 class="heading">Let's get to know you.</h2><p class="sub">Enter your name and city to continue to your learning resources.</p><div class="field"><label for="name">FULL NAME</label><input id="name" autocomplete="name" placeholder="Enter your full name"></div><div class="field"><label for="city">CITY</label><input id="city" autocomplete="address-level2" placeholder="Enter your city"></div><p class="fine">Your name, city and learning progress are saved to the OnlineBeri dashboard while the site is running on its server.</p><div class="row-actions"><button class="btn secondary" onclick="go(0)">← Back</button><button class="btn" onclick="saveDetails()">Continue →</button></div></div></div></div></section>
+<section class="screen" id="platform"><div class="panel"><div class="pad"><div class="center"><div class="eyebrow">STEP 03 / CHOOSE A PLATFORM</div><h2 class="heading">Where do you want to learn?</h2><p class="sub">Select one platform. You’ll then choose the exact guide, listing topic or video series.</p></div>
+
+<div class="platform-grid">
+
+<button class="platform" data-platform="amazon" onclick="pickPlatform(this)"><span class="selected-mark">✓</span><img class="platform-logo amazon-logo" src="assets/brand-amazon.png" alt="Amazon logo"><strong>Amazon</strong><small>Seller learning resources</small></button>
+
+<button class="platform" data-platform="flipkart" onclick="pickPlatform(this)"><span class="selected-mark">✓</span><img class="platform-logo flipkart-logo" src="assets/brand-flipkart.png" alt="Flipkart logo"><strong>Flipkart</strong><small>Seller learning resources</small></button>
+
+<button class="platform" data-platform="meesho" onclick="pickPlatform(this)"><span class="selected-mark">✓</span><img class="platform-logo meesho-logo" src="assets/brand-meesho.png" alt="Meesho logo"><strong>Meesho</strong><small>Supplier learning resources</small></button>
+
+<button class="platform" data-platform="course" onclick="pickPlatform(this)"><span class="selected-mark">✓</span><svg class="brand-icon youtube" viewBox="0 0 64 64" role="img" aria-label="YouTube"><rect x="5" y="14" width="54" height="36" rx="11" fill="#ff0033"/><path d="m27 23 16 9-16 9z" fill="#fff"/></svg><strong>YouTube Course</strong><small>Structured video training</small></button>
+
+<button class="platform" data-platform="playlist" onclick="pickPlatform(this)"><span class="selected-mark">✓</span><svg class="brand-icon youtube" viewBox="0 0 64 64" role="img" aria-label="YouTube"><rect x="5" y="14" width="54" height="36" rx="11" fill="#ff0033"/><path d="m27 23 16 9-16 9z" fill="#fff"/></svg><strong>YouTube Playlist</strong><small>Topic-wise video lessons</small></button>
+
+</div><div class="row-actions"><button class="btn secondary" onclick="go(1)">← Back</button><button class="btn" id="platformNext" disabled onclick="go(3)">Continue →</button></div></div></div></section>
+
+<section class="screen" id="guide"><div class="panel"><div class="pad"><div class="center"><div class="eyebrow">STEP 04 / CHOOSE YOUR GUIDE</div><h2 class="heading" id="guideHeading">Select a resource.</h2><p class="sub" id="guideSub">Choose the exact topic you want to access.</p></div><div class="topic-grid" id="topicGrid"></div><div class="row-actions"><button class="btn secondary" onclick="go(3)">← Back</button><button class="btn" id="guideNext" disabled onclick="go(4)">Continue →</button></div></div></div></section>
+
+<section class="screen" id="social"><div class="panel"><div class="pad"><div class="center"><div class="eyebrow">STEP 05 / STAY CONNECTED</div><h2 class="heading">Connect with OnlineBeri.</h2><p class="sub">Open the channels you want to follow. Tick each box after you finish.</p></div><div class="social-list">
+<div class="social-row"><svg class="brand-icon youtube" viewBox="0 0 64 64" role="img" aria-label="YouTube"><rect x="5" y="14" width="54" height="36" rx="11" fill="#ff0033"/><path d="m27 23 16 9-16 9z" fill="#fff"/></svg><div><h3>Subscribe on YouTube</h3><p>Lessons, playlists and ecommerce tutorials.</p></div><a id="youtubeLink" href="https://www.youtube.com/@OnlineBeri-EcommerceExpert" target="_blank" rel="noopener">Open channel ↗</a><label><input type="checkbox" class="social-check"> Done</label></div>
+<div class="social-row"><svg class="brand-icon instagram" viewBox="0 0 64 64" role="img" aria-label="Instagram"><defs><linearGradient id="ig" x1="8" y1="56" x2="56" y2="8"><stop stop-color="#ffb12b"/><stop offset=".48" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="8" y="8" width="48" height="48" rx="15" fill="url(#ig)"/><rect x="18" y="18" width="28" height="28" rx="9" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="none" stroke="#fff" stroke-width="4"/><circle cx="43" cy="21" r="2.5" fill="#fff"/></svg><div><h3>Follow on Instagram</h3><p>Updates, tips and announcements.</p></div><a id="instagramLink" href="https://www.instagram.com/online_beri/" target="_blank" rel="noopener">Open profile ↗</a><label><input type="checkbox" class="social-check"> Done</label></div>
+<div class="social-row"><svg class="brand-icon whatsapp" viewBox="0 0 64 64" role="img" aria-label="WhatsApp"><path d="M32 7a24 24 0 0 0-20 37l-3 13 13-3A24 24 0 1 0 32 7" fill="#25d366"/><path d="M24 20c-2 0-5 4-5 8 1 7 9 15 17 17 4 1 8-3 8-5 0-2-5-5-7-5l-4 3c-4-2-6-4-8-8l2-3-3-6z" fill="#fff"/></svg><div><h3>Visit OnlineBeri</h3><p>Find more ecommerce learning resources.</p></div><a id="whatsappLink" href="https://www.onlineberi.com/" target="_blank" rel="noopener">Open site ↗</a><label><input type="checkbox" class="social-check"> Done</label></div>
+</div><div class="note">These are your own confirmations; the site cannot verify actions on external channels.</div><div class="row-actions"><button class="btn secondary" onclick="go(4)">← Back</button><button class="btn" id="socialNext" disabled onclick="go(5)">I’m done ✓</button></div></div></div></section>
+<section class="screen" id="done"><div class="panel"><div class="pad success"><div class="bigcheck">✓</div><div class="eyebrow">ONLINEBERRY / COMPLETED</div><h2>You’re all set.</h2><p id="doneMessage">Your selected resource is ready.</p><div class="actions" style="justify-content:center"><button class="btn" onclick="go(6)">Continue to access →</button></div></div></div></section>
+<section class="screen" id="access"><div class="panel"><div class="pad"><div class="center"><div class="eyebrow">STEP 07 / YOUR SELECTED RESOURCE</div><h2 class="heading">Your learning resource.</h2><p class="sub">Your free resource is ready. Open the guide or continue to the official learning page.</p></div><div class="download-card"><div class="fileicon" id="fileType">PDF</div><div><h3 id="downloadTitle">Selected resource</h3><p id="downloadDescription">Your selected resource details.</p></div><button class="btn" id="downloadButton" onclick="openResource()">Open resource ↗</button></div><p class="fine">Free learning resources. Platform rules and fees can change; check the official seller panel before making account changes.</p><p class="fine"><a id="officialLink" href="https://seller.flipkart.com/" target="_blank" rel="noopener" style="color:#f4ce7b">Open official platform resources ↗</a></p><div class="row-actions"><button class="btn secondary" onclick="go(4)">← Back to topics</button><button class="btn secondary" onclick="go(0)">Back to Home</button></div></div></div></section>
+</main>
+<footer class="footer">© <span id="year"></span> <b>ONLINE BERRY</b> Ecommerce Expert　·　Learn　•　Access　•　Grow</footer>
+<script>
+const CONFIG={social:{youtube:'https://www.youtube.com/@OnlineBeri-EcommerceExpert',instagram:'https://www.instagram.com/online_beri/',whatsapp:'https://www.onlineberi.com/'},resources:{
+ amazon:{registration:'resources/amazon-seller-starter-guide.pdf',research:'resources/amazon-seller-starter-guide.pdf',listing:'resources/amazon-seller-starter-guide.pdf',images:'resources/amazon-seller-starter-guide.pdf',pricing:'resources/amazon-seller-starter-guide.pdf',orders:'resources/amazon-seller-starter-guide.pdf',ads:'resources/amazon-seller-starter-guide.pdf',official:'https://sell.amazon.in/grow-your-business/amazon-global-selling/seller-university'},
+ flipkart:{registration:'resources/flipkart-seller-starter-guide.pdf',research:'resources/flipkart-seller-starter-guide.pdf',catalog:'resources/flipkart-seller-starter-guide.pdf',pricing:'resources/flipkart-seller-starter-guide.pdf',orders:'resources/flipkart-seller-starter-guide.pdf',returns:'resources/flipkart-seller-starter-guide.pdf',ads:'resources/flipkart-seller-starter-guide.pdf',official:'https://seller.flipkart.com/'},
+ meesho:{supplier:'resources/meesho-seller-starter-guide.pdf',catalog:'resources/meesho-seller-starter-guide.pdf',pricing:'resources/meesho-seller-starter-guide.pdf',orders:'resources/meesho-seller-starter-guide.pdf',returns:'resources/meesho-seller-starter-guide.pdf',growth:'resources/meesho-seller-starter-guide.pdf',official:'https://supplier.meesho.com/learning-hub'},
+ course:{basics:'https://www.youtube.com/@OnlineBeri-EcommerceExpert',marketplace:'https://www.youtube.com/@OnlineBeri-EcommerceExpert',listing:'https://www.youtube.com/@OnlineBeri-EcommerceExpert'},
+ playlist:{all:'https://www.youtube.com/@OnlineBeri-EcommerceExpert/playlists',amazon:'https://www.youtube.com/@OnlineBeri-EcommerceExpert/playlists',flipkart:'https://www.youtube.com/@OnlineBeri-EcommerceExpert/playlists',meesho:'https://www.youtube.com/@OnlineBeri-EcommerceExpert/playlists',growth:'https://www.youtube.com/@OnlineBeri-EcommerceExpert/playlists'}
+}};
+const DATA={
+ amazon:{title:'Amazon Seller Resources',sub:'Free starter guide plus the official Amazon Seller University.',items:[['registration','Seller account setup','Registration, verification and profile readiness'],['research','Product and category research','Demand, competition, restrictions and costs'],['listing','Product listing','Titles, key features, attributes and descriptions'],['images','Photos and listing content','Clear images, product details and buyer confidence'],['pricing','Pricing and inventory','Fees, margin, price and stock accuracy'],['orders','Orders, shipping and returns','Daily operations, fulfilment and account health'],['ads','Sponsored Ads and growth','Budget, search terms and performance review']]},
+ flipkart:{title:'Flipkart Seller Resources',sub:'Free starter guide covering catalogues, orders and seller operations.',items:[['registration','Seller registration','Business details, GST and onboarding checklist'],['research','Product selection and category rules','Demand, competition, eligibility and margin'],['catalog','Catalog and product images','Attributes, variants, images and quality checks'],['pricing','Pricing and inventory','Price, stock and fee-aware margin'],['orders','Orders and dispatch','Processing, packaging and fulfilment choices'],['returns','Returns, payments and protection','Settlements, returns and seller support'],['ads','Ads and performance','Test budgets and measure profitable orders']]},
+ meesho:{title:'Meesho Supplier Resources',sub:'Free supplier checklist plus Meesho’s official Learning Hub.',items:[['supplier','Supplier onboarding','Supplier profile and panel basics'],['catalog','Catalog upload and listing','Single or multiple catalogues, details and variants'],['pricing','Pricing and inventory','Price, stock and return-aware margin'],['orders','Orders and dispatch','Order readiness, packing and dispatch'],['returns','Returns, payments and support','Track panel updates and keep order records'],['growth','Promotions and catalogue growth','Improve with feedback and measured tests']]},
+ course:{title:'OnlineBeri YouTube Courses',sub:'Open the OnlineBeri channel and choose a course or topic.',items:[['basics','E-commerce fundamentals','Beginner lessons and seller foundations'],['marketplace','Marketplace seller training','Amazon, Flipkart and Meesho operations'],['listing','Product listing lessons','Catalogues, product information and improvement']]},
+ playlist:{title:'OnlineBeri YouTube Playlists',sub:'Open the channel’s public playlists page to see every playlist currently available.',items:[['all','Browse all public playlists','Full current list from the OnlineBeri channel'],['amazon','Amazon seller playlists','Open all channel playlists, then choose Amazon lessons'],['flipkart','Flipkart seller playlists','Open all channel playlists, then choose Flipkart lessons'],['meesho','Meesho supplier playlists','Open all channel playlists, then choose Meesho lessons'],['growth','E-commerce growth playlists','Open all channel playlists, then choose growth lessons']]}
+};
+let savedFunnel=null;try{savedFunnel=JSON.parse(sessionStorage.getItem('ob_flow')||'null')}catch{}let flowId=savedFunnel?.flow_id||'';try{flowId=flowId||sessionStorage.getItem('ob_flow_id')||''}catch{}if(!flowId){flowId=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);try{sessionStorage.setItem('ob_flow_id',flowId)}catch{}}let user={name:savedFunnel?.name||'',city:savedFunnel?.city||''},platform=savedFunnel?.platform||'',topic=savedFunnel?.topic||'';const screens=['welcome','details','platform','guide','social','done','access'];
+function go(n){if(n===2&&(!user.name||!user.city)){alert('Please enter your name and city first.');return}if(n===3&&!platform){alert('Please select a platform first.');return}if(n===4&&!topic){alert('Please select a guide first.');return}if(n===5&&!allSocialDone()){alert('Please confirm the channel actions first.');return}screens.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===n));document.querySelectorAll('.step').forEach((el,i)=>{el.classList.toggle('active',i===n);el.classList.toggle('done',i<n);el.querySelector('i').textContent=i<n?'✓':String(i+1).padStart(2,'0')});window.scrollTo({top:0,behavior:'smooth'});if(n===5)document.getElementById('doneMessage').textContent=`Thank you, ${user.name}. Your ${chosenTitle()} resource is ready.`;if(n===6)renderAccess();trackFunnel(n)}
+function saveDetails(){const name=document.getElementById('name').value.trim(),city=document.getElementById('city').value.trim();if(!name||!city){alert('Please enter both your name and city.');return}user={name,city};go(2)}
+function allSocialDone(){return [...document.querySelectorAll('.social-check')].every(x=>x.checked)}
+document.querySelectorAll('.social-check').forEach(x=>x.addEventListener('change',()=>{document.getElementById('socialNext').disabled=!allSocialDone();trackFunnel(4)}));
+if(savedFunnel){const nameInput=document.getElementById('name'),cityInput=document.getElementById('city');if(nameInput)nameInput.value=savedFunnel.name||'';if(cityInput)cityInput.value=savedFunnel.city||'';if(platform){const card=document.querySelector(`.platform[data-platform="${platform}"]`);if(card){card.classList.add('selected');document.getElementById('platformNext').disabled=false;buildTopics();if(topic){const input=document.querySelector(`.topic input[value="${topic}"]`);if(input){input.checked=true;input.closest('.topic').classList.add('selected');document.getElementById('guideNext').disabled=false}}}}const checks=[...document.querySelectorAll('.social-check')];[savedFunnel.social_youtube,savedFunnel.social_instagram,savedFunnel.social_whatsapp].forEach((v,i)=>{if(checks[i])checks[i].checked=!!v});document.getElementById('socialNext').disabled=!allSocialDone()}
+function trackFunnel(index){const nameInput=document.getElementById('name'),cityInput=document.getElementById('city');if(nameInput&&nameInput.value.trim())user.name=nameInput.value.trim();if(cityInput&&cityInput.value.trim())user.city=cityInput.value.trim();const checks=[...document.querySelectorAll('.social-check')];const payload={flow_id:flowId,name:user.name,city:user.city,platform,platform_label:platform?(DATA[platform]?.title||platform):'',topic,topic_label:platform&&topic?chosenTitle():'',current_step:['welcome','details','platform','guide','social','done','access'][index]||'welcome',social_youtube:!!checks[0]?.checked,social_instagram:!!checks[1]?.checked,social_whatsapp:!!checks[2]?.checked};try{sessionStorage.setItem('ob_flow',JSON.stringify(payload))}catch{}const apiBase=(window.ONLINEBERRY_API_BASE||'').replace(/\/$/,'');fetch(apiBase+'/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}
+let detailTrackTimer;document.querySelectorAll('#name,#city').forEach(el=>el.addEventListener('input',()=>{clearTimeout(detailTrackTimer);detailTrackTimer=setTimeout(()=>trackFunnel(1),350)}));
+function pickPlatform(el){document.querySelectorAll('.platform').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');platform=el.dataset.platform;topic='';document.getElementById('platformNext').disabled=false;buildTopics();trackFunnel(2)}
+function buildTopics(){const d=DATA[platform];document.getElementById('guideHeading').textContent=d.title;document.getElementById('guideSub').textContent=d.sub;document.getElementById('guideNext').disabled=true;document.getElementById('topicGrid').innerHTML=d.items.map(([id,title,desc])=>`<label class="topic"><input type="radio" name="topic" value="${id}" onchange="pickTopic('${id}')"><span><b>${title}</b><small>${desc}</small></span></label>`).join('')}
+function pickTopic(id){topic=id;document.querySelectorAll('.topic').forEach(x=>x.classList.toggle('selected',x.querySelector('input').value===id));document.getElementById('guideNext').disabled=false;trackFunnel(3)}
+function chosenTitle(){return DATA[platform].items.find(x=>x[0]===topic)?.[1]||'Selected resource'}
+function renderAccess(){const video=['course','playlist'].includes(platform),url=CONFIG.resources[platform]?.[topic];document.getElementById('fileType').textContent=video?'VIDEO':'PDF';document.getElementById('downloadTitle').textContent=chosenTitle();document.getElementById('officialLink').href=CONFIG.resources[platform]?.official||'https://www.youtube.com/@OnlineBeri-EcommerceExpert';document.getElementById('officialLink').textContent=platform==='playlist'?'Browse all public playlists ↗':platform==='course'?'Open OnlineBeri YouTube channel ↗':'Open official platform resources ↗';document.getElementById('downloadDescription').textContent=video?`Prepared for ${user.name} · ${user.city} · free OnlineBeri video`:`Prepared for ${user.name} · ${user.city} · free PDF guide`;document.getElementById('downloadButton').textContent=video?'Open playlist ↗':'Download free PDF ↓';document.getElementById('downloadButton').onclick=()=>{if(video){window.open(url,'_blank','noopener')}else{const a=document.createElement('a');a.href=url;a.download=url.split('/').pop();document.body.appendChild(a);a.click();a.remove()}}}
+document.getElementById('year').textContent=new Date().getFullYear();if(!savedFunnel)trackFunnel(0);
+document.body.classList.add('motion-enabled');const motionToggle=document.getElementById('motionToggle');motionToggle.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');motionToggle.setAttribute('aria-pressed',String(!paused));motionToggle.title=paused?'Resume background motion':'Pause background motion';motionToggle.querySelector('span').textContent=paused?'Motion paused':'Motion on'});
+</script>
+</body></html>
+
+
+
+
+
