@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08080b"><title>OnlineBeri · Leads</title>
+<meta name="theme-color" content="#08080b"><title>OnlineBeri · Learning dashboard</title>
 <style>
 [hidden]{display:none!important}
 :root{--bg:#09090c;--panel:rgba(19,17,22,.90);--line:#ffffff20;--text:#f7f5f5;--muted:#a9a5ad;--red:#f21d36;--gold:#f2ca77;--green:#38d98a;--amber:#f0bd60}
@@ -10,13 +10,11 @@
 @media(max-width:1000px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.table-scroll{max-height:calc(100vh - 390px)}}
 @media(max-width:650px){.top{height:62px;padding:0 13px}.brand svg{width:35px;height:35px}.brand b{font-size:16px}.topright{font-size:10px;gap:7px}.shell{width:calc(100% - 22px);margin:17px auto 28px}.dash-head{align-items:flex-start;flex-direction:column;margin-bottom:14px}.dash-head .muted{font-size:11px}.actions{width:100%;justify-content:space-between}.actions .btn{min-height:40px;padding:9px 12px;font-size:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px;border-radius:13px}.metric span{font-size:9px}.metric strong{font-size:25px}.metric small{font-size:9px}.table-head{align-items:flex-start;flex-direction:column;padding:13px}.filters{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 130px}.filters input{width:100%}.filters input,.filters select{height:40px}.table-scroll{max-height:unset}table{min-width:860px}}
 </style>
-<style>.page-links{display:flex;gap:12px;margin:0 0 22px}.page-links a{padding:9px 15px;border:1px solid #ffffff25;border-radius:10px;text-decoration:none;color:#f7f5f5}.page-links a:hover{border-color:#ff8291}</style>
-<style>#metrics{display:none!important}</style></head>
+</head>
 <body>
 <header class="top"><a class="brand" href="/dashboard.html"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 9h8l6 31h29l7-22H20" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 47h27" stroke="white" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="55" r="4" fill="white"/><circle cx="49" cy="55" r="4" fill="white"/><path d="M28 26 55 5l-4 14 10-1" stroke="#f21d36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>ONLINE <span>BERRY</span></b><small>ECOMMERCE EXPERT / ADMIN</small></span></a><div class="topright"></div></header>
 <main class="shell">
-<nav class="page-links" aria-label="Pages"><a href="/dashboard.html">Dashboard</a><a href="/leads.html">Leads</a></nav>
-<section id="dashboardView"><div class="dash-head"><div><div class="eyebrow">ONLINEBERRY / LEARNER ACTIVITY</div><h1 class="title">Learner leads</h1><p class="muted">Browse and search learner sessions.</p></div><div class="actions"><button class="btn quiet" id="refreshButton" type="button">Refresh</button><button class="btn" id="logoutButton" type="button">Log out</button></div></div>
+<section id="dashboardView"><div class="dash-head"><div><div class="eyebrow">ONLINEBERRY / LEARNER ACTIVITY</div><h1 class="title">Learning funnel dashboard</h1><p class="muted">See who has started, what they selected, and where they left the flow.</p></div><div class="actions"><button class="btn quiet" id="refreshButton" type="button">Refresh</button><button class="btn" id="logoutButton" type="button">Log out</button></div></div>
 <div class="metrics" id="metrics"></div>
 <section class="table-panel"><div class="table-head"><h2>Learner sessions</h2><div class="filters"><input id="search" type="search" placeholder="Search name, city or platform" aria-label="Search learner sessions"><select id="filter" aria-label="Filter sessions"><option value="all">All sessions</option><option value="incomplete">In progress</option><option value="complete">Completed</option><option value="details">Details filled</option><option value="notconnected">Not connected yet</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Learner</th><th>Platform / guide</th><th>Last step</th><th>Channel confirmations</th><th>Last active</th></tr></thead><tbody id="leadRows"></tbody></table><div class="empty" id="emptyState" hidden>No learner sessions match this filter yet.</div></div><div class="notice">Records update as visitors move through the flow. <b>“Done” is self-confirmed</b>; external subscription actions cannot be verified automatically.</div></section>
 </section>
