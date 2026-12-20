@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "onlineberry-dashboard",
+  "name": "onlineberi-learning-hub",
   "main": "src/index.js",
   "compatibility_date": "2026-12-20",
   "assets": {
@@ -10,7 +10,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "onlineberi-dashboard",
+      "database_name": "board",
       "database_id": "6fdc46ab-8e9e-4c35-8f55-61dc52b55d8d",
       "migrations_dir": "./migrations"
     }
