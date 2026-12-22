@@ -5,9 +5,16 @@ const script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map
 const elements=new Map(),requests=[]; let ok=true;
 function element(id){if(!elements.has(id))elements.set(id,{id,value:'',textContent:'',disabled:false,checked:true,dataset:{},attributes:{},listeners:{},classList:{add(){},remove(){},toggle(){return false}},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,v){this.listeners[k]=v},querySelector(){return element('child')},closest(){return this}});return elements.get(id)}
 const checks=[element('check1'),element('check2'),element('check3')];
+checks.forEach((check,i)=>{check.checked=false;check.parentElement={querySelector(){return element('status'+i)}};check.closest=()=>element('row'+i)});
+['youtubeLink','instagramLink','whatsappLink'].forEach((id,i)=>{element(id).closest=()=>({querySelector(){return checks[i]}})});
 const context=vm.createContext({document:{getElementById:element,querySelectorAll(s){return s==='.social-check'?checks:[]},querySelector(){return null},body:element('body')},window:{scrollTo(){},ONLINEBERRY_API_BASE:'https://example.test'},sessionStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID(){return 'test-flow'}},fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok}},alert(m){throw Error(m)},console,Promise,setTimeout,clearTimeout});
 vm.runInContext(script,context);
 (async()=>{
+ await vm.runInContext('trackingQueue',context);
+ element('youtubeLink').listeners.click();
+ assert.equal(checks[0].checked,true);assert.equal(checks[1].checked,false);assert.equal(checks[2].checked,false);
+ element('instagramLink').listeners.click();assert.equal(checks[1].checked,true);assert.equal(checks[2].checked,false);
+ element('whatsappLink').listeners.click();assert.equal(checks[2].checked,true);
  await vm.runInContext('trackingQueue',context);
  element('motionToggle').listeners.click();
  assert.equal(element('motionToggle').attributes['aria-pressed'],'true');
