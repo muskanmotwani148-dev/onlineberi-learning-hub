@@ -16,3 +16,24 @@ let checklistState=[];try{checklistState=JSON.parse(localStorage.getItem('ob_lis
 function renderChecklist(){const container=document.getElementById('listingChecklist');container.replaceChildren();checklistItems.forEach((text,i)=>{const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=!!checklistState[i];check.onchange=()=>{checklistState[i]=check.checked;try{localStorage.setItem('ob_listing_checklist',JSON.stringify(checklistState))}catch{}updateChecklist()};label.append(check,document.createTextNode(text));container.append(label)});updateChecklist()}
 function updateChecklist(){document.getElementById('checklistProgress').textContent=checklistItems.filter((_,i)=>checklistState[i]).length+' of '+checklistItems.length+' tasks complete'}
 document.getElementById('resetChecklist').onclick=()=>{checklistState=[];try{localStorage.removeItem('ob_listing_checklist')}catch{}renderChecklist()};renderChecklist();
+
+// Keep navigation outside animated and filtered panels so fixed positioning
+// is relative to the viewport, not a card.
+const stepDock=document.createElement('nav');
+stepDock.className='step-dock';
+stepDock.setAttribute('aria-label','Step navigation');
+document.body.append(stepDock);
+const dockRows=new Map();
+document.querySelectorAll('.screen:not(#welcome)').forEach(screen=>{
+ const row=screen.querySelector('.row-actions');
+ if(row){dockRows.set(screen.id,row);row.hidden=true;stepDock.append(row)}
+});
+function syncStepDock(){
+ const active=document.querySelector('.screen.active');
+ let hasControls=false;
+ dockRows.forEach((row,id)=>{const visible=!!active&&active.id===id;row.hidden=!visible;if(visible)hasControls=true});
+ stepDock.hidden=!hasControls;
+ document.body.classList.toggle('has-step-dock',hasControls);
+}
+document.querySelectorAll('.screen').forEach(screen=>new MutationObserver(syncStepDock).observe(screen,{attributes:true,attributeFilter:['class']}));
+syncStepDock();
