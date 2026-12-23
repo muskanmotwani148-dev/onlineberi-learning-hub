@@ -18,9 +18,9 @@ vm.runInContext(script,context);
  await vm.runInContext('trackingQueue',context);
  element('motionToggle').listeners.click();
  assert.equal(element('motionToggle').attributes['aria-pressed'],'true');
- element('name').value='Asha Test';element('city').value='Pune';
+ element('name').value='Asha Test';element('city').value='Pune';element('phone').value='+91 9000000000';
  await vm.runInContext('saveDetails()',context);
- assert(requests.some(x=>x.name==='Asha Test'&&x.city==='Pune'&&x.current_step==='platform'));
+ assert(requests.some(x=>x.name==='Asha Test'&&x.city==='Pune'&&x.phone==='+91 9000000000'&&x.current_step==='platform'));
  for(const platform of ['amazon','flipkart','meesho','course','playlist']){
   vm.runInContext("pickPlatform({dataset:{platform:'"+platform+"'},classList:{add(){}}})",context);
   const topics=vm.runInContext('DATA[platform].items.map(x=>x[0])',context);

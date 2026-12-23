@@ -134,7 +134,8 @@ async function handleApi(request, env) {
 
   if (request.method === "GET" && url.pathname === "/api/admin/leads") {
     if (!await adminSession(request, env)) return response({ error: "Please sign in again." }, 401);
-    const rows = await env.DB.prepare("SELECT * FROM leads ORDER BY updated_at DESC LIMIT 5000").all();
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS lead_contacts (flow_id TEXT PRIMARY KEY, phone TEXT NOT NULL DEFAULT '')").run();
+    const rows = await env.DB.prepare("SELECT leads.*, COALESCE(lead_contacts.phone, '') AS phone FROM leads LEFT JOIN lead_contacts ON leads.flow_id=lead_contacts.flow_id ORDER BY leads.updated_at DESC LIMIT 5000").all();
     return response({ leads: rows.results || [] });
   }
 
@@ -145,6 +146,10 @@ async function handleApi(request, env) {
     const allowedSteps = new Set(["welcome", "details", "platform", "guide", "social", "done", "access"]);
     const step = String(body.current_step || "welcome");
     if (!allowedSteps.has(step)) return response({ error: "Invalid step." }, 400);
+    const phone = String(body.phone || "").trim();
+    if (phone && (!/^[+()\d\s-]{7,22}$/.test(phone) || phone.replace(/\D/g, "").length < 7)) return response({ error: "Invalid phone number." }, 400);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS lead_contacts (flow_id TEXT PRIMARY KEY, phone TEXT NOT NULL DEFAULT '')").run();
+    if (phone) await env.DB.prepare("INSERT INTO lead_contacts(flow_id,phone) VALUES(?,?) ON CONFLICT(flow_id) DO UPDATE SET phone=excluded.phone").bind(flowId,phone).run();
     const now = new Date().toISOString();
     await env.DB.prepare(`INSERT INTO leads(flow_id,name,city,platform,platform_label,topic,topic_label,current_step,social_youtube,social_instagram,social_whatsapp,created_at,updated_at)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
